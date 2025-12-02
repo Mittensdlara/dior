@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Fashion</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&amp;family=Montserrat:wght@300;400;600&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+      color: #1a1a1a;
+      background: #ffffff;
+      width: 100%;
+      height: 100%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .main-wrapper {
+      width: 100%;
+      min-height: 100%;
+    }
+
+    /* Navigation */
+    nav {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 4rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .brand-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      color: #1a1a1a;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #1a1a1a;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #666;
+    }
+
+    /* Hero Section */
+    .hero {
+      width: 100%;
+      height: 100%;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-top: 80px;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 800px;
+      padding: 3rem 2rem;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+      line-height: 1.2;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+      color: #ffffff;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 1rem 3rem;
+      background: #ffffff;
+      color: #1a1a1a;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 2px solid #ffffff;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .cta-button:hover {
+      background: transparent;
+      color: #ffffff;
+    }
+
+    /* Collection Section */
+    .collection-section {
+      width: 100%;
+      padding: 6rem 4rem;
+      background: #ffffff;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #666;
+    }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .collection-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      background: #f8f8f8;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .collection-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .collection-item-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .collection-item-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2rem;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+      color: #ffffff;
+    }
+
+    .collection-item-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .collection-item-price {
+      font-size: 0.9rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+    }
+
+    /* Features Section */
+    .features-section {
+      width: 100%;
+      padding: 6rem 4rem;
+      background: #f8f8f8;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .feature-item {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .feature-title {
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+
+    .feature-description {
+      font-size: 0.85rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: #666;
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      background: #1a1a1a;
+      color: #ffffff;
+      padding: 4rem 4rem 2rem;
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-section-title {
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 300;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 1.5rem 2rem;
+      }
+
+      .nav-links {
+        gap: 1.5rem;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .collection-section,
+      .features-section {
+        padding: 4rem 2rem;
+      }
+
+      footer {
+        padding: 3rem 2rem 1.5rem;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="main-wrapper">
+   <nav>
+    <div class="brand-logo" id="brand-name">
+     MAISON
+    </div>
+    <ul class="nav-links">
+     <li><a href="#collections">Collections</a></li>
+     <li><a href="#haute-couture">Haute Couture</a></li>
+     <li><a href="#accessories">Accessories</a></li>
+     <li><a href="#boutique">Boutique</a></li>
+    </ul>
+   </nav>
+   <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline><source src="https://diorama.dam-broadcast.com/pm_11872_1214_1214538-06xy8yl893-h265.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+     <h1 class="hero-title" id="hero-title">Spring Summer 2025</h1>
+     <p class="hero-subtitle" id="hero-subtitle">Timeless Elegance Redefined</p><a href="#collections" class="cta-button" id="hero-button">Discover Collection</a>
+    </div>
+   </section>
+   <section class="collection-section" id="collections">
+    <div class="section-header">
+     <h2 class="section-title" id="collection-title">Featured Collection</h2>
+     <p class="section-subtitle" id="collection-subtitle">Curated Selection</p>
+    </div>
+    <div class="collection-grid">
+     <div class="collection-item"><img src="https://assets.christiandior.com/is/image/diorprod/254V20AM340X0200_E01?$default_GHC$&amp;crop=410,140,1198,1692&amp;wid=720&amp;hei=778&amp;scale=0.3405&amp;bfc=on&amp;qlt=85" alt="Silk Evening Dress" class="collection-item-image" onerror="this.style.display='none';">
+      <div class="collection-item-content">
+       <div class="collection-item-title">
+        Silk Evening Dress
+       </div>
+       <div class="collection-item-price">
+        $4,200
+       </div>
+      </div>
+     </div>
+     <div class="collection-item"><img src="https://diorama.dam-broadcast.com/cdn-cgi/image/width=355,format=auto/pm_11872_1202_1202943-bdgirv86fo-whr.jpg" alt="Tailored Jacket" class="collection-item-image" onerror="this.style.display='none';">
+      <div class="collection-item-content">
+       <div class="collection-item-title">
+        Tailored Jacket
+       </div>
+       <div class="collection-item-price">
+        $3,800
+       </div>
+      </div>
+     </div>
+     <div class="collection-item"><img src="https://assets.christiandior.com/is/image/diorprod/841V01A1166X0200_E01-1?$r2x3_default$&amp;crop=465,150,1070,1376&amp;wid=460&amp;hei=690&amp;scale=0.2586&amp;bfc=on&amp;qlt=85" alt="Leather Handbag" class="collection-item-image" onerror="this.style.display='none';">
+      <div class="collection-item-content">
+       <div class="collection-item-title">
+        Leather Handbag
+       </div>
+       <div class="collection-item-price">
+        $2,900
+       </div>
+      </div>
+     </div>
+     <div class="collection-item"><img src="https://assets.christiandior.com/is/image/diorprod/M2835OSNWM900_E03?$r2x3offset_default_s65$&amp;crop=555,593,890,1206&amp;wid=460&amp;hei=690&amp;scale=0.2241&amp;extend=0,0,0,172&amp;bfc=on&amp;qlt=85" alt="Cashmere Coat" class="collection-item-image" onerror="this.style.display='none';">
+      <div class="collection-item-content">
+       <div class="collection-item-title">
+        Cashmere Coat
+       </div>
+       <div class="collection-item-price">
+        $5,600
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="features-section">
+    <div class="features-grid">
+     <div class="feature-item">
+      <div class="feature-icon">
+       ✦
+      </div>
+      <h3 class="feature-title">Artisan Crafted</h3>
+      <p class="feature-description">Each piece meticulously handcrafted by master artisans with decades of experience</p>
+     </div>
+     <div class="feature-item">
+      <div class="feature-icon">
+       ♦
+      </div>
+      <h3 class="feature-title">Timeless Design</h3>
+      <p class="feature-description">Classic silhouettes reimagined for the modern wardrobe</p>
+     </div>
+     <div class="feature-item">
+      <div class="feature-icon">
+       ✧
+      </div>
+      <h3 class="feature-title">Premium Materials</h3>
+      <p class="feature-description">Sourced from the finest mills and tanneries worldwide</p>
+     </div>
+     <div class="feature-item">
+      <div class="feature-icon">
+       ◈
+      </div>
+      <h3 class="feature-title">Personalized Service</h3>
+      <p class="feature-description">Bespoke tailoring and styling consultations available</p>
+     </div>
+    </div>
+   </section>
+   <footer>
+    <div class="footer-content">
+     <div>
+      <h4 class="footer-section-title">Collections</h4>
+      <ul class="footer-links">
+       <li><a href="#ready-to-wear">Ready-to-Wear</a></li>
+       <li><a href="#haute-couture">Haute Couture</a></li>
+       <li><a href="#accessories">Accessories</a></li>
+       <li><a href="#fragrance">Fragrance</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="footer-section-title">Services</h4>
+      <ul class="footer-links">
+       <li><a href="#personal-shopping">Personal Shopping</a></li>
+       <li><a href="#alterations">Alterations</a></li>
+       <li><a href="#gift-registry">Gift Registry</a></li>
+       <li><a href="#care-guide">Care Guide</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="footer-section-title">About</h4>
+      <ul class="footer-links">
+       <li><a href="#heritage">Our Heritage</a></li>
+       <li><a href="#sustainability">Sustainability</a></li>
+       <li><a href="#careers">Careers</a></li>
+       <li><a href="#contact">Contact Us</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="footer-section-title">Connect</h4>
+      <ul class="footer-links">
+       <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+       <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+       <li><a href="https://pinterest.com" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
+       <li><a href="#newsletter">Newsletter</a></li>
+      </ul>
+     </div>
+    </div>
+    <div class="footer-bottom" id="footer-text">
+     © 2025 Maison. All Rights Reserved.
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#ffffff",
+      surface_color: "#f8f8f8",
+      text_color: "#1a1a1a",
+      primary_action_color: "#ffffff",
+      secondary_action_color: "#666666",
+      font_family: "Montserrat",
+      font_size: 16,
+      brand_name: "MAISON",
+      hero_title: "Spring Summer 2025",
+      hero_subtitle: "Timeless Elegance Redefined",
+      hero_button: "Discover Collection",
+      collection_title: "Featured Collection",
+      collection_subtitle: "Curated Selection",
+      footer_text: "© 2025 Maison. All Rights Reserved."
+    };
+
+    async function onConfigChange(config) {
+      const baseFontStack = 'sans-serif';
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseSize = config.font_size || defaultConfig.font_size;
+
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+      // Update text content
+      document.getElementById('brand-name').textContent = config.brand_name || defaultConfig.brand_name;
+      document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('hero-button').textContent = config.hero_button || defaultConfig.hero_button;
+      document.getElementById('collection-title').textContent = config.collection_title || defaultConfig.collection_title;
+      document.getElementById('collection-subtitle').textContent = config.collection_subtitle || defaultConfig.collection_subtitle;
+      document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+
+      // Update colors
+      document.body.style.background = backgroundColor;
+      document.body.style.color = textColor;
+
+      const nav = document.querySelector('nav');
+      nav.style.background = `rgba(255, 255, 255, 0.95)`;
+      nav.style.borderBottom = `1px solid ${secondaryActionColor}33`;
+
+      const heroTitle = document.getElementById('hero-title');
+      heroTitle.style.color = primaryActionColor;
+
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      heroSubtitle.style.color = primaryActionColor;
+
+      const ctaButton = document.querySelector('.cta-button');
+      ctaButton.style.background = primaryActionColor;
+      ctaButton.style.borderColor = primaryActionColor;
+      ctaButton.style.color = textColor;
+
+      const collectionSection = document.querySelector('.collection-section');
+      collectionSection.style.background = backgroundColor;
+
+      const sectionTitle = document.getElementById('collection-title');
+      sectionTitle.style.color = textColor;
+
+      const sectionSubtitle = document.getElementById('collection-subtitle');
+      sectionSubtitle.style.color = secondaryActionColor;
+
+      const featuresSection = document.querySelector('.features-section');
+      featuresSection.style.background = surfaceColor;
+
+      const featureTitles = document.querySelectorAll('.feature-title');
+      featureTitles.forEach(title => {
+        title.style.color = textColor;
+      });
+
+      const featureDescriptions = document.querySelectorAll('.feature-description');
+      featureDescriptions.forEach(desc => {
+        desc.style.color = secondaryActionColor;
+      });
+
+      const footer = document.querySelector('footer');
+      footer.style.background = textColor;
+
+      const navLinks = document.querySelectorAll('.nav-links a');
+      navLinks.forEach(link => {
+        link.style.color = textColor;
+      });
+
+      const brandLogo = document.querySelector('.brand-logo');
+      brandLogo.style.color = textColor;
+
+      // Update fonts
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      heroTitle.style.fontFamily = `'Cormorant Garamond', ${customFont}, serif`;
+      sectionTitle.style.fontFamily = `'Cormorant Garamond', ${customFont}, serif`;
+
+      // Update font sizes
+      brandLogo.style.fontSize = `${baseSize * 1.125}px`;
+      heroTitle.style.fontSize = `${baseSize * 2.5}px`;
+      heroSubtitle.style.fontSize = `${baseSize * 0.625}px`;
+      ctaButton.style.fontSize = `${baseSize * 0.53125}px`;
+      sectionTitle.style.fontSize = `${baseSize * 1.5625}px`;
+      sectionSubtitle.style.fontSize = `${baseSize * 0.5625}px`;
+
+      navLinks.forEach(link => {
+        link.style.fontSize = `${baseSize * 0.53125}px`;
+      });
+
+      featureTitles.forEach(title => {
+        title.style.fontSize = `${baseSize * 0.625}px`;
+      });
+
+      featureDescriptions.forEach(desc => {
+        desc.style.fontSize = `${baseSize * 0.53125}px`;
+      });
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              config.primary_action_color = value;
+              window.elementSdk.setConfig({ primary_action_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => {
+              config.secondary_action_color = value;
+              window.elementSdk.setConfig({ secondary_action_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["brand_name", config.brand_name || defaultConfig.brand_name],
+        ["hero_title", config.hero_title || defaultConfig.hero_title],
+        ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+        ["hero_button", config.hero_button || defaultConfig.hero_button],
+        ["collection_title", config.collection_title || defaultConfig.collection_title],
+        ["collection_subtitle", config.collection_subtitle || defaultConfig.collection_subtitle],
+        ["footer_text", config.footer_text || defaultConfig.footer_text]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a7d839ec5ff1fd0',t:'MTc2NDcwNjcxMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
